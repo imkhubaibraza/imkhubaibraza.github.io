@@ -1,5 +1,20 @@
 ---
 import { profile } from '../data/profile.js';
+
+const siteUrl = 'https://khubaibraza.com/';
+const description = `${profile.name} — ${profile.title} in ${profile.location}. ${profile.bioShort}`;
+// Tells search engines who this page is about (Google: Person structured data).
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: 'Khubaib Raza',
+  url: siteUrl,
+  jobTitle: profile.title,
+  worksFor: { '@type': 'Organization', name: profile.currentCompany },
+  address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
+  sameAs: profile.links.filter((l) => l.href.startsWith('https://')).map((l) => l.href),
+};
 ---
 
 <!doctype html>
@@ -8,10 +23,13 @@ import { profile } from '../data/profile.js';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{profile.name} — {profile.title}</title>
-    <meta
-      name="description"
-      content={`${profile.name} — ${profile.title} in ${profile.location}. ${profile.bioShort}`}
-    />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={siteUrl} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:title" content={`${profile.name} — ${profile.title}`} />
+    <meta property="og:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
