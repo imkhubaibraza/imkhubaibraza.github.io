@@ -1,12 +1,17 @@
 // Cloudflare Worker that serves the built site. Workers Builds installs dependencies and runs
 // `npx wrangler deploy`, which runs the build below first and uploads dist/ as static assets.
+// worker/index.js runs first on every request and redirects www., http:// and other hosts to
+// https://khubaibraza.com.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "imkhubaibraza-github-io",
   "compatibility_date": "2026-10-01",
+  "main": "worker/index.js",
   "build": { "command": "npm run build" },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
+    "run_worker_first": true,
   },
 }

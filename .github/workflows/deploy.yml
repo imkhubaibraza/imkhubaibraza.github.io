@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: GitHub Pages redirect to khubaibraza.com
 
 on:
   push:
@@ -21,22 +21,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
+      # The site itself is served by the Cloudflare Worker at https://khubaibraza.com (wrangler.jsonc).
+      # imkhubaibraza.github.io only sends visitors and search engines there, so Google sees one copy.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./github-pages
 
   deploy:
     needs: build
